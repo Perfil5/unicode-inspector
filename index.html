@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#10131b">
+  <title>Unicode Inspector — diagnóstico local</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="top"><div class="mark" aria-hidden="true">U+</div><div><div class="eyebrow">Ferramenta local · sem internet</div><h1>Unicode Inspector</h1></div></header>
+    <p class="intro">Inspecione pontos de código Unicode e compare como diferentes escritas aparecem neste dispositivo. Tudo é processado nesta página: seu texto não é enviado nem armazenado.</p>
+    <aside class="notice" role="note"><strong>Importante:</strong> esta ferramenta não detecta automaticamente fontes ausentes, falhas de glifo ou “quadradinhos” (tofu). A aparência depende das fontes instaladas e pode mudar entre sistema, navegador e aplicativo.</aside>
+    <div class="layout">
+      <section class="card" aria-labelledby="editor-title">
+        <div class="label-row"><label id="editor-title" for="inputText">Texto para inspecionar</label><span class="counter" id="counter">0 codepoints</span></div>
+        <textarea id="inputText" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Digite ou cole um texto Unicode…" aria-describedby="input-help"></textarea>
+        <p id="input-help" class="small">A análise lista cada ponto de código, inclusive marcas e caracteres invisíveis. O glifo pode não ser desenhado corretamente neste app.</p>
+        <div class="actions"><button class="btn primary" id="copyBtn" type="button">Copiar análise</button><button class="btn" id="copyTextBtn" type="button">Copiar texto</button><button class="btn" id="clearBtn" type="button">Texto vazio</button><button class="btn" id="resetBtn" type="button">Resetar</button></div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <div class="samples"><h2 id="samples-title">37 amostras de escrita</h2><p class="sub">Toque numa amostra para colocá-la no campo de texto.</p><div class="sample-grid" id="sampleGrid" aria-labelledby="samples-title"></div></div>
+      </section>
+      <section class="card" aria-labelledby="analysis-title">
+        <h2 id="analysis-title">Análise do texto</h2><p class="sub">Pontos de código não são necessariamente o mesmo que caracteres percebidos.</p>
+        <div class="summary" id="summary" aria-live="polite"></div>
+        <div id="results" aria-live="polite"><div class="result-empty">Digite ou escolha uma amostra para começar.</div></div>
+        <div class="footer"><p><strong>Nomes Unicode:</strong> o navegador não oferece uma base local de nomes de caracteres por esta API; por isso, nomes só são mostrados quando disponíveis — esta versão não inventa nomes.</p><p><strong>Segmentação:</strong> quando disponível, usa <code>Intl.Segmenter</code> para estimar grafemas; sem ele, mostra uma contagem aproximada baseada em codepoints.</p><p>Diagnóstico e coleta apenas; não instala nem altera fontes.</p></div>
+      </section>
+    </div>
+  </main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
