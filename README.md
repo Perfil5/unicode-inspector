@@ -4,7 +4,7 @@ Ferramenta web local para inspecionar pontos de código Unicode e experimentar 3
 
 ## Como usar
 
-1. Abra `index.html` em um navegador moderno, inclusive diretamente como arquivo local.
+1. Baixe os arquivos do projeto, mantenha todos na mesma pasta e abra `index.html` em um navegador moderno.
 2. Digite ou cole texto no campo, ou toque numa das 37 amostras para carregá-la.
 3. Confira o total de pontos de código, a estimativa de grafemas e os itens individuais em formato `U+XXXX` (com mais dígitos para valores suplementares).
 4. Use **Copiar análise** ou **Copiar texto** para copiar; **Texto vazio** e **Resetar** limpam o campo.
